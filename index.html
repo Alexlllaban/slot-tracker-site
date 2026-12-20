@@ -150,23 +150,35 @@ td input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .pmeta .chip{max-width:none}
 .kindtag{font-size:14px;font-weight:600;color:var(--muted)}
-.items{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.items{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
 .irow{display:grid;grid-template-columns:minmax(0,1fr) 128px 128px 52px;align-items:center;gap:8px;padding:8px 12px 8px 18px;border-top:1px solid var(--line)}
-.ihead{border-top:0;font-size:13px;font-weight:600;color:var(--muted);padding-top:14px;padding-bottom:10px}
+.ihead{border-top:0;font-size:13px;font-weight:600;color:var(--muted);padding:0 14px 0 18px;margin-bottom:-6px}
 .ihead span:not(:first-child){text-align:center}
-.ishead{display:flex;justify-content:space-between;padding:22px 18px 8px;border-top:1px solid var(--line);font-weight:800;font-size:15px;letter-spacing:.01em}
-.ishead span{color:var(--muted);font-weight:600;font-size:14px}
-.isec.concept .irow{border-top:0;background:var(--surface-2);padding-top:14px;padding-bottom:14px}
-.isec.concept .ititle b{font-size:20px}
+.isec{--sec:#9BA1AE;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.isec.concept{--sec:#8E87FF}.isec.base{--sec:#5AB8FF}.isec.symbols{--sec:#FF8FB1}.isec.bonus{--sec:#FFC861}.isec.ui{--sec:#4FD7C8}.isec.other{--sec:#9BA1AE}
+.ishead{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;font-weight:800;font-size:16px;letter-spacing:.01em}
+.ishead::before{content:"";flex:none;width:4px;height:18px;border-radius:99px;background:var(--sec)}
+.ishead .isp{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:14px}
+.ishead .ibar{width:90px;height:6px;border-radius:99px;background:var(--bg);overflow:hidden}
+.ishead .ibar i{display:block;height:100%;background:var(--sec)}
+.isec>.irow:first-child{border-top:0}
+.isec .ishead + .irow{border-top:1px solid var(--line)}
+.irow.k4{background:rgba(79,215,135,.06)}
+.irow.k1{box-shadow:inset 3px 0 0 var(--accent)}
+.irow.ret{box-shadow:inset 3px 0 0 #FFB86B}
+.isec.concept{background:linear-gradient(135deg,rgba(142,135,255,.18),var(--surface));border-color:rgba(142,135,255,.45)}
+.isec.concept .irow{border-top:0;padding-top:20px;padding-bottom:20px}
+.isec.concept .ititle b{font-size:23px;font-weight:800}
 .ititle{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .ititle b{font-weight:700;font-size:16px}
 .ititle small{display:block;color:var(--muted);font-size:13px;font-weight:500}
 .ititle .dot{flex:none;width:10px;height:10px;border-radius:99px;background:var(--fill);margin-top:8px}
 .icom{color:#FFB86B;font-size:13px;font-weight:600;margin-top:2px;white-space:pre-wrap}
-.ck{justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0;font-weight:800;font-size:20px;line-height:1}
+.ck{justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1.5px dashed #4A5160;background:var(--bg);cursor:pointer;padding:0;font-weight:800;font-size:20px;line-height:1}
 .ck small{display:none;font-size:10px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:0}
 .ck:not(:disabled):hover{border-color:var(--accent)}
-.ck.on{background:var(--s-done);border-color:transparent;color:#0E1014}
+.ck.on{background:var(--s-done);border:1.5px solid transparent;color:#0E1014}
+.ck.on.f-dev_ok,.ck.on.f-submitted{background:var(--accent)}
 .ck.on small{color:#0E1014}
 .ck:disabled{cursor:default}
 .ck:disabled:not(.on){opacity:.55}
@@ -184,7 +196,8 @@ td input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .pcard .srow{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:12px;align-items:center;font-size:14px}
 .pcard .srow em{font-style:normal;color:var(--txt);font-weight:600;text-align:right}
 .pcard .srow .mini{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
-.pcard .srow .mini i{display:block;height:100%;background:var(--fill)}
+.pcard .srow .mini i{display:block;height:100%;background:var(--sec,var(--fill))}
+.srow.concept{--sec:#8E87FF}.srow.base{--sec:#5AB8FF}.srow.symbols{--sec:#FF8FB1}.srow.bonus{--sec:#FFC861}.srow.ui{--sec:#4FD7C8}.srow.other{--sec:#9BA1AE}
 .pcard .kindtag{font-size:13px;margin:-8px 0 4px}
 @media (max-width:640px){
   .ihead{display:none}
@@ -426,7 +439,7 @@ function itemsTable(p,u){
   const its=itemsOf(p.id).sort((a,b)=>a.position-b.position),cols=COLS[p.kind],edit=u.is_admin&&ui.editRows[p.id];
   return`<div class="items"><div class="irow ihead"><span>Деталь</span>${cols.map(c=>`<span>${c[1]}</span>`).join('')}<span></span></div>
   ${SECTIONS.map(([k,name])=>{const l=its.filter(i=>i.section===k);if(!l.length&&!edit)return'';
-    return`<div class="isec ${k}">${k==='concept'?'':`<div class="ishead">${name}<span>${l.filter(i=>itemDone(p,i)).length}/${l.length}</span></div>`}
+    return`<div class="isec ${k}">${k==='concept'?'':(()=>{const d=l.filter(i=>itemDone(p,i)).length;return`<div class="ishead">${name}<span class="isp"><span class="ibar"><i style="width:${l.length?d/l.length*100:0}%"></i></span>${d}/${l.length}</span></div>`})()}
     ${l.map(i=>itemRow(p,u,i,cols,edit)).join('')}
     ${edit?`<div class="iadd"><button class="btn ghost" data-act="additem" data-v="${k}">+ Строка${k==='concept'?' в концепт':''}</button></div>`:''}</div>`}).join('')}
   </div>
@@ -439,9 +452,9 @@ function itemRow(p,u,i,cols,edit){
   const canRet=u.is_admin||(p.kind==='ai'&&u.id===p.developer_id);
   const acts=edit?`<button class="btn ghost" data-act="renitem" data-id="${i.id}" title="Переименовать" aria-label="Переименовать «${esc(i.title)}»">✎</button><button class="btn ghost" data-act="delitem" data-id="${i.id}" title="Удалить" aria-label="Удалить «${esc(i.title)}»">✕</button>`
     :canRet?`<button class="btn ghost" data-act="ret" data-id="${i.id}" title="Вернуть в работу с комментарием" aria-label="Вернуть «${esc(i.title)}» в работу">↩</button>`:'';
-  return`<div class="irow k${k}"><div class="ititle"><i class="dot"></i><div><b>${esc(i.title)}</b>${i.section==='concept'&&i.title==='Концепт'?'<small>одобренный художественный стиль</small>':''}
+  return`<div class="irow k${k}${i.comment?' ret':''}"><div class="ititle"><i class="dot"></i><div><b>${esc(i.title)}</b>${i.section==='concept'&&i.title==='Концепт'?'<small>одобренный художественный стиль</small>':''}
     ${i.comment?`<div class="icom">↩ ${esc(M(i.comment_by)?.name||'Вернули')}: ${esc(i.comment)}</div>`:''}</div></div>
-    ${cols.map(([f,title,short])=>`<button class="ck${i[f]?' on':''}" data-act="ck" data-id="${i.id}" data-v="${f}" aria-pressed="${!!i[f]}" aria-label="${title}: ${esc(i.title)}" ${can(f)?'':'disabled'}>${i[f]?'✓':''}<small>${short}</small></button>`).join('')}
+    ${cols.map(([f,title,short])=>`<button class="ck f-${f}${i[f]?' on':''}" data-act="ck" data-id="${i.id}" data-v="${f}" aria-pressed="${!!i[f]}" aria-label="${title}: ${esc(i.title)}" ${can(f)?'':'disabled'}>${i[f]?'✓':''}<small>${short}</small></button>`).join('')}
     <div class="iacts">${acts}</div></div>`;
 }
 // Строка ленты изменений (события пишет база, см. миграции 006 и 008).
@@ -488,7 +501,7 @@ function viewAll(){
       return`<button class="pcard" data-act="proj" data-id="${p.id}">
       <div class="head"><b>${esc(p.name)}</b><span>${pct(p.id)}%</span></div><div class="kindtag">${KINDS[p.kind]}</div>
       ${SECTIONS.map(([k,name])=>{const l=its.filter(i=>i.section===k);if(!l.length)return'';const d=l.filter(i=>itemDone(p,i)).length;
-        return`<div class="srow k${d===l.length?4:d?1:0}"><span>${name}</span><div class="mini"><i style="width:${d/l.length*100}%"></i></div><em>${d}/${l.length}</em></div>`}).join('')}
+        return`<div class="srow ${k} k${d===l.length?4:d?1:0}"><span>${name}</span><div class="mini"><i style="width:${d/l.length*100}%"></i></div><em>${d}/${l.length}</em></div>`}).join('')}
       ${foot?`<div class="foot">${foot}</div>`:''}</button>`}
     const sts=stagesOf(p.id),sids=new Set(sts.map(s=>s.id));
     const toMe=D.notes.filter(n=>n.project_id===p.id&&n.to_id===u.id&&!n.done).length;
